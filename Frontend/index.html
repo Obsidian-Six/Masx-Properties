@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link id="favicon" rel="icon" type="image/png" href="/Masx_logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masx Properties</title>
+
+    <script>
+      // This script forces the favicon to be black by drawing it on a canvas
+      window.onload = function() {
+        const favicon = document.getElementById('favicon');
+        const img = new Image();
+        img.src = favicon.href;
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          
+          // Apply black filter: multiply all colors by 0
+          ctx.globalCompositeOperation = 'source-in';
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          
+          favicon.href = canvas.toDataURL();
+        };
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Keep the Reset but remove the forced colors */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  /* REMOVE color-scheme and background-color from here */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* DELETE the entire "button { ... }" block and the "@media" block below it */
